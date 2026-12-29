@@ -15,4 +15,4 @@ Observed in photographs supplied directly by the board operator. No automated be
 | Cold-boot repeatability, long endurance, audio, Windows file persistence | Not qualified |
 | Wolfenstein 3D | Not tested |
 
-The public kit includes no proprietary guest images. Photos of the actual board are held by the operator; this initial text record is not an independently instrumented performance measurement.
+The public kit includes no proprietary guest images. Two photographs of the actual board appear in the [README](../README.md). This record is not an independently instrumented performance measurement.

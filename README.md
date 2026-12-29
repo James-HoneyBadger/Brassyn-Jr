@@ -1,15 +1,27 @@
 # Brassyn Jr.
 
-**Windows 3.1 in Standard Mode on a LilyGO TTGO VGA32 v1.4 (ESP32).** A personal Honey Badger experiment by James, physically demonstrated on Vega I on December 29, 2026.
+**I got Windows 3.1 running on a LilyGO TTGO VGA32 v1.4. Yes, an ESP32.**
 
-Brassyn Jr. is an offline adaptation of the excellent [FabGL2 PCEmulator](https://github.com/fdivitto/FabGL2) by Fabrizio Di Vittorio and contributors, not an independently written x86 emulator, a native x86 CPU or a Windows clone. The ESP32 runs the emulator firmware locally; DOS and Windows execute as x86 guests. No remote desktop or host PC supplies the VGA output.
+On December 29, 2026, I took my Vega I board down a rather ridiculous rabbit hole. I started with a 286 boot probe, got MS-DOS 6.22 to boot, and worked through a HIMEM issue. Then came the Windows 3.1 splash screen. I honestly wasn't expecting much beyond that.
+
+And then Program Manager appeared. I opened Control Panel. I played Solitaire. It was a bit sluggish, as expected, but remarkably usable. Getting Windows to load was amazing enough; actually using it on this tiny board was something else entirely.
+
+| Windows 3.1 starting | Playing Solitaire |
+| --- | --- |
+| ![Windows 3.1 splash screen on my physical Vega I board](docs/images/vega-i-windows31.jpg) | ![Solitaire running on my Vega I with a visible score](docs/images/vega-i-solitaire.jpg) |
+
+These are photographs of my actual setup, not desktop screenshots or mockups. The VGA monitor, PS/2 keyboard and mouse are connected to the board. No host PC is rendering Windows for it.
+
+This is Brassyn Jr., my personal Honey Badger experiment.
+
+I built Brassyn Jr. as an offline adaptation of the excellent [FabGL2 PCEmulator](https://github.com/fdivitto/FabGL2) by Fabrizio Di Vittorio and contributors, not an independently written x86 emulator, a native x86 CPU or a Windows clone. The ESP32 runs the emulator firmware locally; DOS and Windows execute as x86 guests. No remote desktop or host PC supplies the VGA output.
 
 ## What worked on hardware
 
 - 80286-mode boot probe from SD; VGA text and keyboard.
 - MS-DOS 6.22 on a FAT16 virtual hard disk; directory listing, file creation and readback.
 - HIMEM and DOS in the high memory area; 639 KiB conventional RAM and 1,024 KiB XMS reported by MEM (960 KiB XMS free).
-- Windows 3.1 via `WIN /S`, Program Manager, Control Panel and Solitaire; a moved card and score visible. The operator reported usable, somewhat sluggish performance. No measured speed claim is made.
+- Windows 3.1 via `WIN /S`, Program Manager, Control Panel and Solitaire; a moved card and score visible. I found it usable, if somewhat sluggish. No measured speed claim is made.
 
 See [hardware qualification](docs/qualification.md). This is an experimental reference, not a supported release. Intermittent early DOS startup was observed; a subsequent normal boot, XMS report and Windows session succeeded. Endurance and repeated cold boots remain unqualified.
 
