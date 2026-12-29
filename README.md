@@ -1,0 +1,39 @@
+# Brassyn Jr.
+
+**Windows 3.1 in Standard Mode on a LilyGO TTGO VGA32 v1.4 (ESP32).** A Honey Badger Universe LLC experiment, physically demonstrated on Vega I on December 29, 2026.
+
+Brassyn Jr. is an offline adaptation of the excellent [FabGL2 PCEmulator](https://github.com/fdivitto/FabGL2) by Fabrizio Di Vittorio and contributors, not an independently written x86 emulator, a native x86 CPU or a Windows clone. The ESP32 runs the emulator firmware locally; DOS and Windows execute as x86 guests. No remote desktop or host PC supplies the VGA output.
+
+## What worked on hardware
+
+- 80286-mode boot probe from SD; VGA text and keyboard.
+- MS-DOS 6.22 on a FAT16 virtual hard disk; directory listing, file creation and readback.
+- HIMEM and DOS in the high memory area; 639 KiB conventional RAM and 1,024 KiB XMS reported by MEM (960 KiB XMS free).
+- Windows 3.1 via `WIN /S`, Program Manager, Control Panel and Solitaire; a moved card and score visible. The operator reported usable, somewhat sluggish performance. No measured speed claim is made.
+
+See [hardware qualification](docs/qualification.md). This is an experimental reference, not a supported release. Intermittent early DOS startup was observed; a subsequent normal boot, XMS report and Windows session succeeded. Endurance and repeated cold boots remain unqualified.
+
+## Hardware and design
+
+- LilyGO TTGO VGA32 v1.4, ESP32-PICO-D4 rev 1.1, 240 MHz, 4 MiB flash; 8 MiB installed PSRAM, 4 MiB mapped by ESP-IDF.
+- Guest memory: 640 KiB nominal conventional, 1 MiB XMS, other reserved address space; 286 Standard Mode and VGA.
+- Real VGA monitor, PS/2 keyboard/mouse, removable MBR/FAT32 microSD; raw guest disk images.
+- Tested flash/PSRAM clock 40 MHz; rev-1 PSRAM cache workaround retained, task-level 286 dispatch moved to mapped flash, app partition matched to the existing Vega I layout. Local-only disk images; network-download UI disabled.
+
+## Build the reference
+
+Requires ESP-IDF **v6.1.1**, its matching Xtensa ESP32 compiler/toolchain, Git, Python 3 and NASM (optional boot probe). Use the ESP-IDF installation instructions and activate its environment. Run `./scripts/build.sh` from a fresh project checkout. It obtains the exact upstream source revision `9699ee87c7751a0ac78571cc2ee8e9862e6cc707`, applies the reference patch, uses the captured ESP32 configuration and builds locally. `./scripts/boot-probe.sh` creates the original 1.44 MiB boot-test floppy.
+
+The original demonstrated application binary was 998,608 bytes, SHA-256 `c094334e32434843bb0104cc23537de1e67994c76dabe518a9648474bb6023b0`. Build timestamps and environment can change the digest. The public wrapper is new and has not yet been independently build-qualified; the underlying configuration and patch are from the physically demonstrated build.
+
+## Install and boot
+
+**Back up your own board first.** This reference was installed as an app-only update on a pre-existing Vega I ESP-IDF 6.1 partition layout. Verify your chip, flash capacity, bootloader and partition table against the build. Do not flash an unknown board, overwrite a partition table, NVS or a bootloader casually. The tested factory app offset was `0x10000` and the factory partition size 1,536,000 bytes; this is not a universal flashing instruction. A fresh board requires a separate, verified full installation procedure.
+
+Prepare a spare MBR/FAT32 SD card; copy `config/mconfs.txt` to its root and the generated `vega286.img` if desired. Use your own legally acquired DOS and Windows installation media to install onto raw virtual disks (the demonstrated geometry is 64 cylinders / 16 heads / 63 sectors, total 33,030,144 bytes). Name them as in `mconfs.txt`, or edit the launcher. Use standard VGA and Microsoft/IBM PS/2 mouse; do not require 386 enhanced mode. Start Windows with `WIN /S`. Allow time for the desktop and groups to load.
+
+No Microsoft software, disk images, original firmware backups, ROM dumps, credentials or proprietary application assets are distributed here. Build locally and supply your own media. FreeDOS is an alternative for DOS-only experiments but wasn't the physical DOS qualification used here.
+
+## License and credits
+
+GPL-3.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). All upstream emulator, BIOS and VGA work is credited to Fabrizio Di Vittorio and FabGL2 contributors. HBU's contribution is the Vega I hardware-specific adaptation, offline launcher configuration, boot probe, installation and real-board qualification. Microsoft Windows and MS-DOS are Microsoft products; this project is not affiliated with Microsoft or LilyGO.
