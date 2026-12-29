@@ -6,6 +6,10 @@ On December 29, 2026, I took my Vega I board down a rather ridiculous rabbit hol
 
 And then Program Manager appeared. I opened Control Panel. I played Solitaire. It was a bit sluggish, as expected, but remarkably usable. Getting Windows to load was amazing enough; actually using it on this tiny board was something else entirely.
 
+<img src="docs/images/vega-i-launcher.jpg" alt="My Vega I 286 Lab launcher with Windows 3.1 VGA selected" width="420">
+
+*My original Vega I launcher, with the Windows 3.1 VGA entry highlighted before I installed its disk image.*
+
 | Windows 3.1 starting | Playing Solitaire |
 | --- | --- |
 | ![Windows 3.1 splash screen on my physical Vega I board](docs/images/vega-i-windows31.jpg) | ![Solitaire running on my Vega I with a visible score](docs/images/vega-i-solitaire.jpg) |
