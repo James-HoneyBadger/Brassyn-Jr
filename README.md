@@ -1,6 +1,6 @@
 # Brassyn Jr.
 
-**Windows 3.1 in Standard Mode on a LilyGO TTGO VGA32 v1.4 (ESP32).** A Honey Badger Universe LLC experiment, physically demonstrated on Vega I on December 29, 2026.
+**Windows 3.1 in Standard Mode on a LilyGO TTGO VGA32 v1.4 (ESP32).** A personal Honey Badger experiment by James, physically demonstrated on Vega I on December 29, 2026.
 
 Brassyn Jr. is an offline adaptation of the excellent [FabGL2 PCEmulator](https://github.com/fdivitto/FabGL2) by Fabrizio Di Vittorio and contributors, not an independently written x86 emulator, a native x86 CPU or a Windows clone. The ESP32 runs the emulator firmware locally; DOS and Windows execute as x86 guests. No remote desktop or host PC supplies the VGA output.
 
