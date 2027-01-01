@@ -27,7 +27,7 @@ I built Brassyn Jr. as an offline adaptation of the excellent [FabGL2 PCEmulator
 - HIMEM and DOS in the high memory area; 639 KiB conventional RAM and 1,024 KiB XMS reported by MEM (960 KiB XMS free).
 - Windows 3.1 via `WIN /S`, Program Manager, Control Panel and Solitaire; a moved card and score visible. I found it usable, if somewhat sluggish. No measured speed claim is made.
 
-See [hardware qualification](docs/qualification.md). This is an experimental reference, not a supported release. Intermittent early DOS startup was observed; a subsequent normal boot, XMS report and Windows session succeeded. Endurance and repeated cold boots remain unqualified.
+See [hardware qualification](docs/qualification.md). A downloadable developer preview is available; it is an experimental app-only firmware reference, not a supported general-purpose release. Intermittent early DOS startup was observed; a subsequent normal boot, XMS report and Windows session succeeded. Endurance and repeated cold boots remain unqualified.
 
 ## Hardware and design
 
@@ -38,7 +38,9 @@ See [hardware qualification](docs/qualification.md). This is an experimental ref
 
 ## Download the developer preview
 
-**[Brassyn Jr. 0.1.0 — First Physical Preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview)** includes the exact physically demonstrated app-only ESP32 firmware, original synthetic 286 boot probe, launcher configuration, checksums, corresponding-source archive and installation notes. It is not a full-device image and requires the verified compatible existing bootloader and factory app partition. No DOS/Windows guest disk is included.
+**[Brassyn Jr. 0.1.0 — First Physical Preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview)** includes the exact physically demonstrated app-only ESP32 firmware, original synthetic 286 boot probe, launcher configuration, checksums, corresponding-source archive and installation notes. It is not a full-device image and requires the verified compatible existing bootloader and factory app partition. No DOS/Windows guest disk is included. The ZIP and separate corresponding-source archive were downloaded back from GitHub and verified against the published SHA-256 manifest.
+
+**Start here:** download the preview ZIP, `SHA256SUMS`, and the corresponding-source archive if you intend to build or study the emulator. Verify the manifest (`sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS), extract the preview ZIP and follow its `INSTALL.md`. For the installation scope and chip/partition checks, see [the online release guide](docs/INSTALL.md).
 
 ## Build the reference
 
@@ -52,7 +54,7 @@ The original demonstrated application binary was 998,608 bytes, SHA-256 `c094334
 
 Prepare a spare MBR/FAT32 SD card; copy `config/mconfs.txt` to its root and the generated `vega286.img` if desired. Use your own legally acquired DOS and Windows installation media to install onto raw virtual disks (the demonstrated geometry is 64 cylinders / 16 heads / 63 sectors, total 33,030,144 bytes). Name them as in `mconfs.txt`, or edit the launcher. Use standard VGA and Microsoft/IBM PS/2 mouse; do not require 386 enhanced mode. Start Windows with `WIN /S`. Allow time for the desktop and groups to load.
 
-No Microsoft software, disk images, original firmware backups, ROM dumps, credentials or proprietary application assets are distributed here. Use the app-only developer preview on the verified reference layout or build locally; supply your own guest media. FreeDOS is an alternative for DOS-only experiments but wasn't the physical DOS qualification used here.
+No Microsoft software, proprietary guest disk images, original firmware backups, ROM dumps, credentials or proprietary application assets are distributed here. The release includes only the original synthetic diagnostic floppy in addition to the app firmware and launcher. Use the app-only developer preview on the verified reference layout or build locally; supply your own guest media. FreeDOS is an alternative for DOS-only experiments but wasn't the physical DOS qualification used here.
 
 ## License and credits
 
