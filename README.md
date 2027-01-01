@@ -36,6 +36,10 @@ See [hardware qualification](docs/qualification.md). This is an experimental ref
 - Real VGA monitor, PS/2 keyboard/mouse, removable MBR/FAT32 microSD; raw guest disk images.
 - Tested flash/PSRAM clock 40 MHz; rev-1 PSRAM cache workaround retained, task-level 286 dispatch moved to mapped flash, app partition matched to the existing Vega I layout. Local-only disk images; network-download UI disabled.
 
+## Download the developer preview
+
+**[Brassyn Jr. 0.1.0 — First Physical Preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview)** includes the exact physically demonstrated app-only ESP32 firmware, original synthetic 286 boot probe, launcher configuration, checksums, corresponding-source archive and installation notes. It is not a full-device image and requires the verified compatible existing bootloader and factory app partition. No DOS/Windows guest disk is included.
+
 ## Build the reference
 
 Requires ESP-IDF **v6.1.1**, its matching Xtensa ESP32 compiler/toolchain, Git, Python 3 and NASM (optional boot probe). Use the ESP-IDF installation instructions and activate its environment. Run `./scripts/build.sh` from a fresh project checkout. It obtains the exact upstream source revision `9699ee87c7751a0ac78571cc2ee8e9862e6cc707`, applies the reference patch, uses the captured ESP32 configuration and builds locally. `./scripts/boot-probe.sh` creates the original 1.44 MiB boot-test floppy.
@@ -48,7 +52,7 @@ The original demonstrated application binary was 998,608 bytes, SHA-256 `c094334
 
 Prepare a spare MBR/FAT32 SD card; copy `config/mconfs.txt` to its root and the generated `vega286.img` if desired. Use your own legally acquired DOS and Windows installation media to install onto raw virtual disks (the demonstrated geometry is 64 cylinders / 16 heads / 63 sectors, total 33,030,144 bytes). Name them as in `mconfs.txt`, or edit the launcher. Use standard VGA and Microsoft/IBM PS/2 mouse; do not require 386 enhanced mode. Start Windows with `WIN /S`. Allow time for the desktop and groups to load.
 
-No Microsoft software, disk images, original firmware backups, ROM dumps, credentials or proprietary application assets are distributed here. Build locally and supply your own media. FreeDOS is an alternative for DOS-only experiments but wasn't the physical DOS qualification used here.
+No Microsoft software, disk images, original firmware backups, ROM dumps, credentials or proprietary application assets are distributed here. Use the app-only developer preview on the verified reference layout or build locally; supply your own guest media. FreeDOS is an alternative for DOS-only experiments but wasn't the physical DOS qualification used here.
 
 ## License and credits
 
