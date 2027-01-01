@@ -57,3 +57,14 @@ No Microsoft software, disk images, original firmware backups, ROM dumps, creden
 ## License and credits
 
 GPL-3.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). All upstream emulator, BIOS and VGA work is credited to Fabrizio Di Vittorio and FabGL2 contributors. HBU's contribution is the Vega I hardware-specific adaptation, offline launcher configuration, boot probe, installation and real-board qualification. Microsoft Windows and MS-DOS are Microsoft products; this project is not affiliated with Microsoft or LilyGO.
+
+## The Brassyn family
+
+| Project | Hardware / environment | Download |
+| --- | --- | --- |
+| [Brassyn I / SP7](https://github.com/James-HoneyBadger/Project_Brassyn) | Windows 2000 x86 compatibility and offline programming toolkit, qualified in QEMU/KVM | [SP7 source recipe](https://github.com/James-HoneyBadger/Project_Brassyn/releases/tag/sp7-20261224-licensing-correction) |
+| [Brassyn Sr](https://github.com/James-HoneyBadger/Brassyn-Sr) | Native Windows 2000 on the first-generation Apple TV; two-OS integration remains experimental | [Apple TV source preview](https://github.com/James-HoneyBadger/Brassyn-Sr/releases/tag/v0.1.0-preview) |
+| [Brassyn Jr](https://github.com/James-HoneyBadger/Brassyn-Jr) | Windows 3.1 on the ESP32 TTGO VGA32 v1.4 | [Firmware and source preview](https://github.com/James-HoneyBadger/Brassyn-Jr/releases/tag/v0.1.0-preview) |
+| [Brassyn III](https://github.com/James-HoneyBadger/Brassyn-III) | Windows 2000 x86 guest on Pi Zero 2 W bare-metal ARM64 firmware | [Firmware and source preview](https://github.com/James-HoneyBadger/Brassyn-III/releases/tag/v0.1.0-preview) |
+
+All projects are independent historical computing research. Bring your own licensed guest operating system and read the platform-specific setup and qualification notes before use.
